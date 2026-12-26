@@ -16,7 +16,20 @@ One answer = the next 50 movements, from 2 cameras, with all 10 denoising steps.
 | Action expert | 55 ms | 22 ms |
 | GPU memory | 2.7 GB | 2.7 GB |
 
-The first complete version on the Jetson, built with TensorRT, took 538 ms: this one is 3 times faster.
+**Compared with the original on the same Jetson** (openpi's PyTorch code, bf16, all 968 tokens, without `torch.compile`):
+
+| | Original | This version | Faster by |
+|---|---|---|---|
+| Vision + text | 166 ms | 42 ms | 4 x |
+| Backbone | 723 ms | 81 ms | 9 x |
+| Action expert, 10 steps | 621 ms | 55 ms | 11 x |
+| **One answer** | **1.50 s** | **179 ms** | **8.4 x** |
+
+The original's weights (7.5 GB) do not fit on the 8 GB board, so for this measurement all its layers shared the weights of one layer: the same amount of
+work, but no usable answers. With different weights in some of the layers it took 1.53 s. `torch.compile` could not be measured, it does not run on this
+board's software; it would probably make the original faster. The gain comes from the kernels, the 8-bit weights and fewer picture tokens together.
+
+The first version of this project, built with TensorRT, took 538 ms.
 
 ## Does it still solve tasks?
 
