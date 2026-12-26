@@ -40,14 +40,25 @@ other tasks may do worse. It has not been tested on a real arm yet.
 - **Shared weight loads.** Two denoising steps at a time use one load of the weights, because memory is the bottleneck on the Jetson.
 - **A quiet CPU.** CPU and GPU share one current limit on the Jetson, so the program sleeps while it waits instead of slowing the GPU down.
 
+## Following moving objects
+
+pi0.5 aims at where an object was in its last picture. [`moving_objects`](moving_objects) finds the object with the fixed camera in every step and shifts the
+plan along with it, without changing the model. Bowl from a moving belt onto the plate, in the simulator, 8 attempts each:
+
+| | 3 cm/s | 5 cm/s | 7 cm/s |
+|---|---|---|---|
+| Without tracking | 8 | 5 | 2 |
+| **With tracking** | 8 | 7 | **8** |
+
 ## Start
 
 | Folder | For |
 |---|---|
 | [`pi05_jetson`](pi05_jetson) | Jetson Orin Nano Super, JetPack 6 |
 | [`pi05_laptop`](pi05_laptop) | RTX 30 or newer, Windows or Linux (tested on an RTX 4060 Laptop with Windows) |
+| [`moving_objects`](moving_objects) | the tracking and its test in the LIBERO simulator |
 
-Each folder works on its own, and its README has the full installation. In short:
+The first two folders each work on their own, and their READMEs have the full installation. In short:
 
 ```bash
 cd pi05_jetson
