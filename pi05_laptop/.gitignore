@@ -1,0 +1,10 @@
+__pycache__/
+model/
+compiler/
+compiler_new/
+kernels/*.so
+kernels/*.dll
+kernels/*.def
+kernels/*.lib
+kernels/*.exp
+kernels/new_*

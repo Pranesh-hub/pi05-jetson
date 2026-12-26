@@ -1,0 +1,3 @@
+numpy
+pillow
+tokenizers>=0.21,<1    # version 1 has other functions
